@@ -12,6 +12,14 @@ python3 -m http.server 8080
 
 Rồi vào `http://<IP của máy>:8080`. Cần có mạng để tải three.js và font chữ.
 
+## Thao tác
+
+- Giữ tay lên mặt kính rồi thả để vỡ quả cầu.
+- Trên cây: vuốt để xoay, chạm vào thiệp hoặc quả cầu ảnh, chạm chỗ bất kỳ để rung cành.
+- Chạm trúng ông già Noel đang bay thì xe rắc bụi vàng.
+- Giữ tay ở các đoạn chuyển cảnh để tua nhanh.
+- Từ lần xem thứ hai có nút vào thẳng cây thông (xóa khóa `seen` trong localStorage để xem lại như lần đầu).
+
 ## Các file
 
 | File | Nội dung |
