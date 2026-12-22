@@ -1,64 +1,53 @@
-# Đêm trong quả cầu tuyết
+# Quả cầu tuyết
 
-Thiệp Giáng sinh 3D tương tác, dựng bằng three.js. Ưu tiên điện thoại, lấy iPhone 12 Pro Max làm mốc hiệu năng.
+Trang Giáng sinh 3D (three.js) kèm server Node.js, tài khoản và web editor. Mỗi người tạo trang riêng rồi chia sẻ bằng đường dẫn tự đặt.
 
-## Chạy thử
+## Chạy
 
-Mở `index.html` bằng trình duyệt, hoặc chạy một máy chủ tĩnh để mở được trên điện thoại cùng Wi-Fi:
+Cần Node 22 LTS trở lên (dùng SQLite có sẵn, không phải `npm install`). Với Node 20 thì cài thêm `better-sqlite3`.
 
-```sh
-python3 -m http.server 8080
-```
+    npm start        # chạy thật, cổng 8090
+    npm run dev      # phát triển, cổng 3000, tự chạy lại khi sửa code
+    npm test         # kiểm tra API
 
-Rồi vào `http://<IP của máy>:8080`. Cần có mạng để tải three.js và font chữ.
+Khi khởi động, server in ra địa chỉ trong mạng LAN. Mở địa chỉ đó trên điện thoại dùng chung Wi-Fi.
 
-## Thao tác
+| | development | production |
+|---|---|---|
+| Cổng | 3000 | 8090 |
+| Dữ liệu | `data/development` | `data/production` |
+| Bộ nhớ đệm, nén | tắt | bật |
+| Nhật ký | mọi yêu cầu | chỉ lỗi |
+| Tự tải lại khi sửa tệp | có | không |
 
-- Giữ tay lên mặt kính rồi thả để vỡ quả cầu.
-- Trên cây: vuốt để xoay, chạm vào thiệp hoặc quả cầu ảnh, chạm chỗ bất kỳ để rung cành.
-- Chạm trúng ông già Noel đang bay thì xe rắc bụi vàng.
-- Giữ tay ở các đoạn chuyển cảnh để tua nhanh.
-- Từ lần xem thứ hai có nút vào thẳng cây thông (xóa khóa `seen` trong localStorage để xem lại như lần đầu).
+Cấu hình nằm ở `config/development.json` và `config/production.json`. Tạo `config/local.json` để ghi đè trên riêng máy bạn. Đổi cổng một lần: `PORT=9000 npm start`.
 
-## Các file
+## Địa chỉ
 
-| File | Nội dung |
-| --- | --- |
-| `index.html` | Toàn bộ giao diện, shader, âm thanh và kịch bản |
-| `photos.js` | Ảnh trong các quả cầu phủ sương, dạng data URI |
-| `santa.js` | Mô hình xe tuần lộc đã nén |
+- `/` giới thiệu, `/dang-ky`, `/dang-nhap`, `/cua-toi` danh sách trang, `/sua/<id>` editor, `/mau` bản mẫu
+- `/<đường-dẫn-tự-đặt>` trang đã chia sẻ
 
-## Sửa nội dung
+Editor tự lưu bản nháp. Link chia sẻ chỉ đổi khi bấm "Cập nhật trang đã đăng".
 
-Mọi thứ cần đổi nằm trong `CONFIG` ở đầu phần script của `index.html`:
+## Dữ liệu
 
-- `name`: tên người nhận. Để trống thì trên tuyết là "Giáng sinh an lành".
-- `front`, `closing`, `outside`: chữ trên thiệp ở bàn và câu cuối cùng.
-- `photos`: chú thích từng ảnh. `src` để `null` thì lấy ảnh cùng thứ tự trong `photos.js`.
-- `tickets`: bốn tấm vé trong hộp quà.
-- `cards`: bốn tấm thiệp trên cây.
+Tất cả nằm trong `data/<môi trường>`: `giangsinh.sqlite` và thư mục `uploads`. Sao lưu cả thư mục khi server đã dừng. Thư mục này không vào git.
 
-### Đổi ảnh
+Mật khẩu được băm bằng scrypt. Chưa có chức năng lấy lại mật khẩu.
 
-Cắt ảnh vuông khoảng 640×640, mặt người ở giữa, rồi đổi thành data URI:
+## Đưa ra internet
 
-```sh
-echo "data:image/jpeg;base64,$(base64 < anh1.jpg | tr -d '\n')"
-```
+Đặt server sau HTTPS (Caddy, nginx hoặc Cloudflare Tunnel), rồi sửa `config/production.json`: `"publicUrl": "https://ten-mien"`, `"trustProxy": true`.
 
-Dán vào đúng vị trí trong `window.PHOTOS` của `photos.js`.
+## Mã nguồn
 
-## Cần làm trước khi gửi
-
-- [ ] Thay 4 ảnh ví dụ trong `photos.js`
-- [ ] Thay các chú thích bắt đầu bằng "Ví dụ:"
-- [ ] Điền `name`, xem lại cách xưng hô
-- [ ] Xem lại lời hứa trên 4 tấm vé
-- [ ] Thử trên iPhone thật
+- `schema.js`: khai báo mọi thuộc tính chỉnh được, bộ màu và cách kiểm tra dữ liệu. Thêm thuộc tính thì bắt đầu từ đây.
+- `index.html`: cảnh 3D. Mở riêng lẻ vẫn chạy, nội dung sửa ở `CONFIG` đầu tệp.
+- `server/`: `index.js` khởi động, `config.js` môi trường, `db.js` SQLite, `app.js` API và định tuyến, `pages.js` giao diện các trang.
+- `public/`: `editor.js` editor, `bridge.js` nối editor với cảnh, `app.css`, phông chữ và thư viện lưu sẵn.
 
 ## Nguồn
 
-- Xe tuần lộc: ["Santa - NORAD Santa Tracker"](https://sketchfab.com/3d-models/santa-norad-santa-tracker-227766d4adc44aacaf90233c168984ac) của tenslant44, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), đã gộp lưới, lượng tử hóa và thu nhỏ texture. Giấy phép yêu cầu giữ thông tin này (nút *i* ở cảnh cuối).
-- Ảnh ví dụ: bộ ảnh mẫu của [scikit-image](https://github.com/scikit-image/scikit-image).
-- Nhạc: "Đêm thánh vô cùng" (Franz Xaver Gruber, 1818), tổng hợp ngay trong trang.
-- [three.js](https://threejs.org) r160, giấy phép MIT.
+- Mô hình xe tuần lộc: "Santa, NORAD Santa Tracker" của tenslant44, CC BY 4.0, đã chỉnh sửa. Phải giữ dòng ghi nguồn (nút "i" ở màn hình cuối).
+- three.js r160 (MIT), qrcode-generator của Kazuhiko Arase (MIT), phông chữ theo SIL OFL lấy từ Fontsource.
+- Ảnh mẫu lấy từ bộ dữ liệu của scikit-image.

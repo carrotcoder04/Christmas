@@ -1,0 +1,13 @@
+{
+  "name": "giang-sinh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Server và web editor cho trang Giáng sinh 3D",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "node server/index.js --dev",
+    "start": "node server/index.js --prod",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

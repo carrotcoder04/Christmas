@@ -1,0 +1,8 @@
+{
+  "port": 3000,
+  "host": "0.0.0.0",
+  "dataDir": "data/development",
+  "log": "all",
+  "publicUrl": "",
+  "trustProxy": false
+}
