@@ -90,3 +90,6 @@ input:not([type=color],[type=range],[type=checkbox]),select,textarea{width:100%;
  .eb{padding:0 4px;gap:0}.eb input.ti{width:auto;flex:1 1 80px}.st{flex:0 1 112px;margin:0;font-size:12px}.eb .hide{display:none}.eb .btn.red{padding:0 14px;min-height:40px;margin-right:4px}.view .dev{display:none}.view iframe{border-radius:0}.strip button{min-height:38px}.done{grid-template-columns:1fr}}
 @media(max-height:560px) and (max-width:950px){#app{grid:48px minmax(0,1fr) 44px 44px/minmax(0,1fr) minmax(280px,42%);grid-template-areas:"bar bar" "view pan" "strip pan" "nav pan"}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#toast button{color:#ffd27a;text-decoration:underline;text-underline-offset:3px;min-height:28px;padding:0 4px 0 12px}
+.pw2{position:relative;margin:10px 0 4px;color:var(--dim);display:grid;gap:4px}.pw2 small{font-size:13px}.pst{min-height:52px;border:1px dashed #7f9791;border-radius:6px;background:#fff;caret-color:transparent;overflow:hidden;color:transparent;-webkit-user-select:text;user-select:text;font-size:16px;padding:14px}.pl{position:absolute;left:0;right:0;top:15px;text-align:center;pointer-events:none;color:var(--ink);font-weight:500;z-index:1}
+.ed #toast{bottom:calc(70px + env(safe-area-inset-bottom))}
