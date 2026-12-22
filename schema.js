@@ -96,10 +96,14 @@ const objects = [["candle", "Nến"], ["card", "Tấm thiệp gấp"], ["plate",
 /* đồ vật thêm vào */
 const extras = [["snowman", "Người tuyết", "#b3232a"], ["gift", "Hộp quà", "#b3232a"], ["cane", "Kẹo gậy", "#ffffff"], ["mint", "Kẹo bạc hà", "#ffffff"], ["man", "Bánh gừng người", "#ffffff"], ["star", "Bánh gừng sao", "#ffffff"], ["cone", "Quả thông", "#a5794e"], ["bell", "Chuông", "#d9a75c"], ["ball", "Quả châu", "#b3232a"], ["flake", "Bông tuyết", "#f2f2f0"]];
 const STAMPS = [["candle", "Nến"], ["scarf", "Khăn"], ["mug", "Cốc"], ["pine", "Cây thông"]];
+/* vị trí ảnh trong khung: px, py từ 0 đến 1 (0.5 là giữa), pz là độ phóng to */
+const CROP = [N("px", "", .5, 0, 1, .001), N("py", "", .5, 0, 1, .001), N("pz", "", 1, 1, 4, .01)];
+/* vẽ ảnh phủ kín khung W x H theo vị trí đã căn */
+const place = (iw, ih, W, H, p) => { const k = Math.max(W / iw, H / ih) * (p?.pz ?? 1), w = iw * k, h = ih * k; return { x: (W - w) * (p?.px ?? .5), y: (H - h) * (p?.py ?? .5), w, h }; };
 const lists = {
-  photos: { min: 0, max: 6, fields: [{ k: "src", t: "image" }, { k: "text", t: "text", max: 90 }], def: [
+  photos: { min: 0, max: 6, fields: [{ k: "src", t: "image" }, { k: "text", t: "text", max: 90 }, ...CROP], def: [
     { src: null, text: "Ví dụ: Hôm nó chịu ngồi yên đúng ba giây" }, { src: null, text: "Ví dụ: Quán mình ngồi tới lúc người ta đóng cửa" }, { src: null, text: "Ví dụ: Đêm nhiều sao nhất từng thấy" }, { src: null, text: "Ví dụ: Chuyến đi mà hai đứa suýt trễ giờ" }] },
-  cards: { min: 0, max: 4, fields: [{ k: "text", t: "text", max: 170 }, { k: "stamp", t: "select", options: STAMPS }, { k: "photo", t: "image" }], def: [
+  cards: { min: 0, max: 4, fields: [{ k: "text", t: "text", max: 170 }, { k: "stamp", t: "select", options: STAMPS }, { k: "photo", t: "image" }, ...CROP], def: [
     { stamp: "candle", photo: null, text: "Tối nay cất điện thoại sớm một chút, ngủ cho đã." }, { stamp: "scarf", photo: null, text: "Lạnh hay không thì cũng cứ quàng khăn cho xinh." }, { stamp: "mug", photo: null, text: "Một cốc cacao nóng, mình mời. Nhớ đòi đấy." }, { stamp: "pine", photo: null, text: "Sang năm lại trang trí cây thông tiếp nhé." }] },
   tickets: { min: 1, max: 4, fields: [{ k: "t", t: "text", max: 30 }, { k: "d", t: "text", max: 60 }, { k: "c", t: "color", def: "#e9dcc0" }], def: [
     { t: "Đi dạo ngắm đèn", d: "Một buổi tối, đi đến khi nào mỏi chân", c: "#e9dcc0" }, { t: "Xem phim", d: "Bạn chọn phim, mình mua bắp", c: "#d9a79a" }, { t: "Ăn tối", d: "Món gì cũng được, mình trả", c: "#c3cba9" }, { t: "Vé để dành", d: "Đổi lấy một việc bất kỳ, không hết hạn", c: "#e0bd72" }] }
@@ -139,5 +143,5 @@ const normalize = (raw, opt = {}) => {
 const read = (raw, opt) => { if (raw && typeof raw === "object" && !Array.isArray(raw)) { raw = { ...raw }; for (const k in lists) if (Array.isArray(raw[k + "List"])) raw[k] = raw[k + "List"]; } const n = normalize(raw, opt); return n; };
 const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 const value = (f, v) => f.t === "color" ? (f.css ? null : v === f.def ? f.lit : lin(v).map(x => x * f.g)) : f.t === "toggle" ? +v : f.t === "range" ? v : null;
-return { sections, objects, extras, lists, presets, STAMPS, normalize: read, value, lin, defaults: () => read({}) };
+return { sections, objects, extras, lists, presets, STAMPS, place, normalize: read, value, lin, defaults: () => read({}) };
 });

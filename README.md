@@ -27,6 +27,8 @@ Cấu hình nằm ở `config/development.json` và `config/production.json`. T�
 - `/` giới thiệu, `/dang-ky`, `/dang-nhap`, `/cua-toi` danh sách trang, `/sua/<id>` editor, `/mau` bản mẫu
 - `/<đường-dẫn-tự-đặt>` trang đã chia sẻ
 
+Ảnh tải lên căn được vị trí và độ phóng (`px`, `py`, `pz` trong danh sách ảnh và thiệp).
+
 Editor tự lưu bản nháp. Link chia sẻ chỉ đổi khi bấm "Cập nhật trang đã đăng".
 
 ## Dữ liệu
