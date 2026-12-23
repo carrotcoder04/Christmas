@@ -29,8 +29,10 @@ const sections = [
     at("out", H("Trang cuối cùng")),
     at("out", T("outside", "Câu cuối", "Mình đợi bạn ở ngoài này.", 90)) ] },
   { id: "ui", label: "Nút và chữ giao diện", scene: "tree", fields: [
-    X("ink", "Màu chữ", "#f4ead9"), X("btn", "Nền nút chính", "#1a110c"), N("btnA", "Độ đậm nền nút", .72, 0, 1), X("line", "Viền nút", "#f4ead9"),
-    N("radius", "Bo góc nút", 3, 0, 24, 1, "px"), N("size", "Cỡ chữ", 1, .8, 1.3), E("font", "Phông giao diện", "EB Garamond", SERIF), E("hand", "Phông viết tay", "Mynerve", HAND),
+    X("ink", "Màu chữ lời dẫn", "#f4ead9"), H("Nút"), E("style", "Kiểu nút", "tag", [["tag", "Thẻ giấy"], ["glass", "Kính mờ"], ["line", "Đơn giản"]]),
+    X("tag1", "Thẻ giấy, nút chính", "#f6e8cb"), X("tag2", "Thẻ giấy, nút phụ", "#cfa878"), X("tagInk", "Thẻ giấy, màu mực", "#2a2036"), X("seal", "Dấu sáp và dây chỉ", "#a3231b"),
+    X("btn", "Kính mờ và Đơn giản, nền nút", "#1a110c"), N("btnA", "Kính mờ và Đơn giản, độ đậm nền", .72, 0, 1), X("line", "Kính mờ và Đơn giản, viền", "#f4ead9"),
+    N("radius", "Bo góc nút", 3, 0, 24, 1, "px"), H("Chữ"), N("size", "Cỡ chữ", 1, .8, 1.3), E("font", "Phông giao diện", "EB Garamond", SERIF), E("hand", "Phông viết tay", "Mynerve", HAND),
     N("shade", "Nền tối sau chữ", .6, 0, 1), E("align", "Vị trí chữ và nút", "center", [["left", "Trái"], ["center", "Giữa"], ["right", "Phải"]]), B("sound", "Nút bật tắt tiếng"),
     at("out", H("Trang cuối cùng")),
     at("out", X("outBg", "Nền giấy", "#f4ebda")), at("out", X("outInk", "Màu mực", "#22304f")), at("out", X("outSub", "Màu dòng vé đã chọn", "#8e2218")) ] },
