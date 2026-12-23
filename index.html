@@ -472,12 +472,7 @@ const desk=(l)=>{ const g=deskG; g.clearRect(0,0,640,440); paper(g,640,440,0); g
 
 /* ---------- nhành thông và quả mọng dưới dòng chữ ---------- */
 const flor=new T.Group(),FLO={v:0};flor.visible=false;outG.add(flor);
-{ const L=`vec3 TL2(vec3 N,vec3 w){return vec3(.34,.45,.74)*(max(0.,dot(N,normalize(vec3(-.55,.62,.25))))*.75+.16)+vec3(1.,.52,.2)*(.30+.55*max(0.,-N.z*.6+N.y*.5));}`;
-  const g=new T.PlaneGeometry(.62,1.25,2,6).rotateX(-Math.PI/2);{const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,.05+.07*Math.sin((p.getZ(i)+.62)*2.4)-Math.abs(p.getX(i))*.10);g.translate(0,0,-.60);g.computeVertexNormals();}
-  const m=mat(WV,L+`uniform sampler2D m;varying vec2 v;varying vec3 w,n;void main(){vec4 c=texture2D(m,v);if(c.a<.36)discard;c.rgb/=c.a;vec3 a=mix(mix(vec3(.012,.030,.018),vec3(.060,.120,.060),c.r),vec3(.72,.76,.82),smoothstep(.45,.85,c.g)*.75);gl_FragColor=vec4(a*TL2(normalize(n),w),1.);}`,{m:{value:boughTex}},{side:T.DoubleSide});
-  for(const [q,a,k] of [[1,1.42,1.05],[1,1.95,.78],[1,.98,.70],[-1,1.42,1.05],[-1,1.95,.78],[-1,.98,.70]]){const x=new T.Mesh(g,m);x.rotation.y=-q*a;x.scale.setScalar(k);x.position.set(q*.10,.02,0);flor.add(x);}
-  const bm=mat(WV,L+`varying vec3 w,n;void main(){vec3 N=normalize(n),V=normalize(cameraPosition-w);vec3 c=vec3(.52,.016,.020)*TL2(N,w)*1.3+vec3(1.,.9,.8)*pow(max(0.,dot(reflect(-V,N),normalize(vec3(-.4,.8,.1)))),30.)*.7;gl_FragColor=vec4(c,1.);}`),bs=new T.SphereGeometry(1,16,12);
-  for(const [x,z,k] of [[-.09,.03,.088],[.10,.0,.095],[.0,-.13,.082]]){const b=new T.Mesh(bs,bm);b.scale.setScalar(k);b.position.set(x,.11,z);flor.add(b);} flor.position.set(0,.02,7.62); }
+flor.position.set(0,.02,7.55);
 
 /* ---------- chữ viết trên tuyết ---------- */
 const named=()=>CONFIG.text.name&&CONFIG.snow.mode==="auto", lines=()=>named()?[CONFIG.text.name,(CONFIG.snow.l1+" "+CONFIG.snow.l2).trim()]:[CONFIG.snow.l1,CONFIG.snow.l2];
@@ -669,6 +664,34 @@ const onTree=(h,a,k,dy)=>{const q=cone(h)*k;return [Math.sin(a)*q,tipY(h,q)-dy,M
     prop(new T.TorusGeometry(.195,.05,8,28),`a=c*(.7+.5*step(.5,fract(v.x*22.)));gs=.02;`,[[MX(0,1.07,0,Math.PI/2,0,0,1,1,1.1),c]],p);prop(new T.BoxGeometry(.10,.36,.045),`a=c*(.7+.5*step(.5,fract(l.y*18.)));gs=.02;`,[[MX(.10,.90,.285,-.18,0,.14),c]],p);
     prop(new T.CylinderGeometry(1,1,1,28),`gs=.08;`,[[MX(0,1.405,0,0,0,0,.27,.03,.27),[.03,.03,.04]],[MX(0,1.55,0,0,0,0,.175,.28,.175),[.03,.03,.04]],[MX(0,1.45,0,0,0,0,.180,.06,.180),c]],p);
     prop(new T.CylinderGeometry(.014,.022,.56,6),`gs=.02;`,[[MX(.48,.98,0,0,0,-1.05),[.075,.04,.022]],[MX(-.48,.98,0,0,0,1.05),[.075,.04,.022]]],p);sh1(p,1.7);}; }
+
+/* ---------- vòng nhánh thông và nơ nhung nằm dưới dòng chữ ---------- */
+{ const s0=sd;sd=90210;const V3=T.Vector3,Y=new V3(0,1,0),N=[],B=[],tw=[];
+  /* sống cành uốn cong ôm dòng chữ, từ giữa ra hai bên; cành con mọc so le */
+  const spine=(q,t)=>new V3(q*(.06+1.30*t),.055+.05*Math.sin(t*Math.PI)+.012*Math.sin(t*17),.10-.30*t*t+.022*Math.sin(t*9+q));
+  for(const q of [-1,1]){ tw.push([t=>spine(q,t),1.32,1,.02]);
+    for(let i=0;i<15;i++){const t=.05+i*.062,sd1=i%2?1:-1,o=spine(q,t),L=(.44-.24*t)*(.85+R()*.3),an=(.62+R()*.26)*sd1,d=new V3(q*Math.cos(an),.06+R()*.16,Math.sin(an));tw.push([k=>o.clone().addScaledVector(d,L*k).add(new V3(0,-.07*k*k,0)),L,.92,.0]);} }
+  for(const [f,L,k] of tw){ const n=Math.round(L/.0052);for(let i=0;i<n;i++){const t=(i+.5)/n,p=f(t),g=f(Math.min(1,t+.02)).sub(f(Math.max(0,t-.02))).normalize(),a=i*2.39996,sx=new V3().crossVectors(g,Y).normalize(),up=new V3().crossVectors(sx,g);
+      const r=sx.multiplyScalar(Math.cos(a)).addScaledVector(up,Math.sin(a)*.8+.18),e=.95-.55*Math.pow(t,3),d=r.multiplyScalar(e).addScaledVector(g,.62+.6*t*t).normalize();if(p.y+d.y*.12<.0)d.y=Math.abs(d.y)*.3;
+      const l=(.135+R()*.05)*k*(1-.35*t*t),m=new T.Matrix4().compose(p,new T.Quaternion().setFromUnitVectors(Y,d.normalize()),new V3(1,l,1)),w=.72+R()*.55,fr=R()<.42?1:0;N.push([m,[.030*w+.012*R(),.088*w,.046*w+.4*fr]]); }
+    B.push(new T.TubeGeometry(new T.CatmullRomCurve3([0,.25,.5,.75,1].map(f)),14,L>1?.013:.007,5)); }
+  prop(new T.CylinderGeometry(.0012,.0062,1,4,1).translate(0,.5,0),`float fr=step(.3,c.b);a=vec3(c.rg,c.b-.4*fr);a=mix(a*.55,a*1.35,l.y);a=mix(a,vec3(.74,.80,.90),fr*smoothstep(.25,.7,l.y)*(.35+.65*smoothstep(-.1,.6,N.y)));a*=.42+.58*smoothstep(.0,.15,w.y);gs=.02;`,N,flor);
+  prop(mrg(B.map(g=>[g])),`a=vec3(.060,.034,.020);`,[[MX(),[1,1,1]]],flor);
+  /* quả thông và quả mọng nép vào cành */
+  prop(coneG,`a*=.5+.8*smoothstep(.25,.55,length(l.xz));a=mix(a,vec3(.74,.79,.88),smoothstep(.55,.66,length(l.xz)+N.y*.10)*.6);gs=.02;`,[[MX(-.44,.135,.115,.2,.3,1.15,.225),[.20,.10,.048]],[MX(.45,.135,.105,.25,-.2,-1.2,.215),[.20,.10,.048]]],flor);
+  prop(new T.SphereGeometry(1,18,14),`gs=.16;a*=.14+.95*pow(max(0.,dot(N,normalize(vec3(-.5,.75,.3)))),1.5);a=mix(a,vec3(.05,.03,.02),smoothstep(.93,.98,l.y));`,[[-.66,.13,.02,.047],[-.72,.12,.10,.042],[-.60,.12,.12,.040],[.67,.13,.01,.046],[.74,.12,.08,.042],[.62,.12,.12,.040],[-1.02,.12,-.06,.036],[-1.08,.11,.01,.033],[1.03,.12,-.07,.036],[1.09,.11,.0,.033]].map(([x,y,z,k],i)=>[MX(x,y,z,.6+i,0,.4,k),[.52,.016,.022]]),flor);
+  /* nơ nhung: hai cánh phồng có nếp gấp, hai dải đuôi xẻ chữ V, nút thắt */
+  const surf=(f,nu,nv)=>{const P=[],U=[],I=[];for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv*2-1;P.push(...f(u,v));U.push(u,j/nv);if(i<nu&&j<nv){const b=i*(nv+1)+j,c=b+nv+1;I.push(b,c,b+1,b+1,c,c+1);}}const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("uv",new T.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();return g;};
+  const lobe=q=>surf((u,v)=>{const W=.040+.108*Math.pow(Math.sin(Math.min(1,u*1.04)*Math.PI*.60),1.25),e=Math.sqrt(Math.max(0,1-Math.pow(u,7))),y=v*W*(.35+.65*e)+.035*u;return [q*(.02+.295*u-.02*v*v*u),y,.018+.140*Math.pow(Math.sin(Math.PI*Math.min(1,u*.93+.03)),.7)*(1-.72*v*v)+.021*Math.cos(v*8.5)*Math.pow(1-u,1.2)];},30,22);
+  const back=q=>surf((u,v)=>[q*(.03+.255*u),v*(.03+.085*Math.sin(u*Math.PI*.62))-.01+.05*u,-.012+.035*Math.sin(u*Math.PI)],16,8);
+  const tail=q=>surf((u,v)=>{const n=u>.88?(1-Math.abs(v))*(u-.88)*.55:0;return [q*(.015+.17*u+.045*Math.sin(u*3.4))+v*(.036+.034*u),-.02-.36*(u-n*.9),.012+.030*Math.sin(u*7.5+q)*u+.012*Math.cos(v*4+u*3)];},24,8);
+  const bow=mrg([[lobe(1)],[lobe(-1)],[back(1)],[back(-1)],[tail(1)],[tail(-1)]]);
+  const VL=`float e=smoothstep(.395,.425,abs(v.y-.5));a=mix(C_tree_ribbonC*1.15,C_tree_trim,e);float dl=max(0.,dot(N,normalize(vec3(-.62,.62,.28)))),fo=.5+.5*sin((v.y-.5)*26.+v.x*5.);a*=(.10+.95*pow(dl,1.7))*mix(1.,.62+.45*fo,(1.-e)*smoothstep(.75,.05,v.x));a*=mix(.38,1.,smoothstep(.0,.30,v.x));a*=.90+.20*ns(v*vec2(60.,90.));a+=mix(C_tree_ribbonC*1.1,vec3(.10,.09,.12),.25)*pow(1.0001-abs(dot(N,V)),3.)*(1.-e);gs=.015+.12*e;`,TL0=MX(0,.215,.10,-.80,0,0,.98);
+  prop(bow,VL,[[TL0,[1,1,1]]],flor);prop(new T.SphereGeometry(1,20,14),`a=C_tree_ribbonC*(.16+1.0*pow(max(0.,dot(N,normalize(vec3(-.62,.62,.28)))),1.6))*(.75+.35*sin(l.x*15.));gs=.02;`,[[TL0.clone().multiply(MX(0,0,.050,0,0,0,.042,.056,.050)),[1,1,1]]],flor);
+  /* bóng tiếp xúc trên tuyết */
+  const D=[];for(const q of [-1,1])for(let i=0;i<9;i++){const p=spine(q,i/8);D.push(MX(p.x-.03,.006+i*.0006,p.z+.035,0,0,0,.62-.022*i,1,.50-.026*i));}
+  const sh=new T.InstancedMesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat(`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);}`,`varying vec2 v;void main(){float a=pow(max(0.,1.-length(v)),1.5)*.62;gl_FragColor=vec4(.014,.020,.050,a);}`,{},{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-8}),D.length);D.forEach((m,i)=>sh.setMatrixAt(i,m));sh.frustumCulled=false;sh.raycast=()=>{};sh.renderOrder=1;flor.add(sh);
+  sd=s0; }
 
 /* ---------- sao chổi chạy theo dây đèn ---------- */
 const comet=(()=>{ const n=phone?900:1300,g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(Array.from({length:n*3},R),3));

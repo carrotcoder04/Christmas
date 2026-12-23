@@ -74,7 +74,7 @@ const sections = [
   { id: "snow", label: "Chữ trên tuyết", scene: "snow", fields: [
     E("mode", "Nội dung", "auto", [["auto", "Theo tên người nhận"], ["own", "Tự viết"]], "Khi có tên, dòng lớn là tên và dòng nhỏ là lời chúc."),
     T("l1", "Dòng trên", "Giáng sinh", 24), T("l2", "Dòng dưới", "an lành", 28), E("font", "Phông chữ", "Great Vibes", SCRIPT), N("size", "Cỡ chữ", 1, .6, 1.15), N("weight", "Độ dày nét", 1, 0, 4, .25),
-    C("glow", "Ánh sáng trong rãnh", [1, .30, .05]), N("speed", "Tốc độ viết", 1, .4, 2.5), B("sprig", "Nhành thông bên dưới") ] },
+    C("glow", "Ánh sáng trong rãnh", [1, .30, .05]), N("speed", "Tốc độ viết", 1, .4, 2.5), B("sprig", "Vòng thông và nơ bên dưới") ] },
   { id: "fire", label: "Pháo hoa", scene: "fire", fields: [
     N("count", "Số quả", 16, 4, 28, 1), N("size", "Cỡ quả", 1, .5, 1.8), C("c1", "Màu 1", [1, .52, .13]), C("c2", "Màu 2", [1, .13, .09]), C("c3", "Màu 3", [1, .74, .42]), C("c4", "Màu 4", [.20, .85, .42]), C("c5", "Màu 5", [1, .30, .22]) ] },
   { id: "fx", label: "Màu phim và hiệu ứng", scene: "tree", fields: [
