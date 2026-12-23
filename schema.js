@@ -35,7 +35,7 @@ const sections = [
     N("radius", "Bo góc nút", 3, 0, 24, 1, "px"), H("Chữ"), N("size", "Cỡ chữ", 1, .8, 1.3), E("font", "Phông giao diện", "EB Garamond", SERIF), E("hand", "Phông viết tay", "Mynerve", HAND),
     N("shade", "Nền tối sau chữ", .6, 0, 1), E("align", "Vị trí chữ và nút", "center", [["left", "Trái"], ["center", "Giữa"], ["right", "Phải"]]), B("sound", "Nút bật tắt tiếng"),
     at("out", H("Trang cuối cùng")),
-    at("out", E("outArt", "Phông nền", "bear", [["bear", "Trời sao"], ["pink", "Gấu bông"], ["plain", "Trơn"]])), at("out", X("outBg", "Màu nền", "#000000")), at("out", X("outInk", "Màu chữ", "#fff3da")), at("out", X("outSub", "Màu dòng vé đã chọn", "#ffc9d4")) ] },
+    at("out", E("outArt", "Phông nền", "bear", [["bear", "Trời sao"], ["pink", "Gấu bông"], ["plain", "Trơn"]])), at("out", N("outMeteor", "Lượng sao băng", 1, 0, 3, .1)), at("out", X("outBg", "Màu nền", "#000000")), at("out", X("outInk", "Màu chữ", "#fff3da")), at("out", X("outSub", "Màu dòng vé đã chọn", "#ffc9d4")) ] },
   { id: "globe", label: "Quả cầu tuyết", scene: "intro", fields: [
     C("wood", "Gỗ đế", [.145, .058, .030], .45), C("brass", "Đồng viền đế", [.46, .28, .11], .8), C("ground", "Tuyết trong cầu", [.60, .72, .95]),
     N("flakes", "Lượng tuyết trong cầu", .6, 0, 1), N("speed", "Tốc độ tuyết", 1, 0, 3), N("hold", "Thời gian giữ tay để vỡ", 2.4, 1, 5, .1, "giây") ] },

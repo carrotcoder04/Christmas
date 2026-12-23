@@ -12,7 +12,7 @@ const main = () => {
   X.SHOT.lamps = () => { const g = X.SHOT.gift(); return [g[0] * 1.75, .13, 3.0, 3.2]; };
   X.SHOT.twist = () => { const e = X.SHOT.end(); return [e[0] * 1.1, e[1], e[2], e[3]]; };
   const view = n => { X.set("shot", n); [C.d, C.p, C.ty, C.tz] = X.SHOT[n](); C.az = 0; C.d *= zoom; };
-  const base = () => { X.clear(); each(X.tags, (m, i) => { X.lay(i, 0); m.userData.o.v = 0; }); X.set("openI", -1); each(X.pbs, (m, i) => { X.layP(i, 0); m.userData.o.v = 0; m.material.uniforms.fr.value = 1; });
+  const base = () => { X.clear(); each(X.tags, (m, i) => { X.lay(i, 0); m.userData.o.v = 0; }); X.set("openI", -1); each(X.pbs, (m, i) => { X.layP(i, 0); m.userData.o.v = 0; });
     X.acts(); X.intro(); X.clear(); un.fade.value = 1; $("info").classList.remove("on"); $("credit").classList.remove("on"); X.inSnow.material.uniforms.k.value = 0; X.GK.on = false; X.GK.a = X.GK.w = X.GK.h = X.GK.vh = 0; V.shake = 0; X.set("musicOn", song); };
   const out = forest => { base(); X.inRoom(false); X.glass.visible = false; X.treeG.position.set(0, 0, 0); X.treeG.scale.setScalar(1); X.IG.value = 1; U.lit.value = forest ? 1.35 : 1; U.star.value = forest ? 1.5 : .8; U.forest.value = forest ? 1 : 0; each(X.tags, m => m.visible = true); each(X.pbs, m => m.visible = true); X.hint(""); X.acts(); };
   const box = open => { X.gift.visible = true; X.gift.position.set(0, .03, 3.5); X.gift.rotation.set(0, .42, 0); X.gsh.visible = true; X.GK.n = 0; X.GK.idle = 1.2; X.GF.open.value = open; X.lid.position.set(open ? 1.5 : 0, open ? .12 : 1.3, open ? -2 : 0); X.lid.rotation.set(open ? -4 : 0, 0, open ? .9 : 0); X.bow.scale.setScalar(open ? .001 : 1); X.bow.rotation.y = 0; X.GK.on = true; X.apply(); };
