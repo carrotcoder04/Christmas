@@ -105,15 +105,11 @@ const main = () => {
   addEventListener("paste", e => { const files = [...(e.clipboardData?.files || [])].filter(f => /^image\//.test(f.type)); if (files.length && cur.s !== "play") { e.preventDefault(); post({ t: "paste", files }); } });
 
   /* ---------- nhận thay đổi từ editor ---------- */
-  const pics = X.pbs.map(() => ({ key: "", src: "", im: null })), src = i => X.CONFIG.photosList[i].src || (window.PHOTOS || [])[i % 4];
-  const photo = i => { const m = X.pbs[i], p = X.CONFIG.photosList[i], c = pics[i], s = p && src(i); if (!m || !s) return; const key = [s, p.px, p.py, p.pz].join("|"); if (c.key === key) return; c.key = key;
-    const put = () => { const q = X.CONFIG.photosList[i], t = m.material.uniforms.ph.value, g = t.image.getContext("2d"), r = XMAS.place(c.im.width, c.im.height, 512, 512, q); g.clearRect(0, 0, 512, 512); g.drawImage(c.im, r.x, r.y, r.w, r.h); t.needsUpdate = true; };
-    if (c.src === s && c.im) return put(); c.src = s; c.im = null; const im = new Image(); im.onload = () => { if (c.src !== s) return; c.im = im; put(); }; im.src = s; };
-  /* kéo thẳng trên quả cầu ảnh để căn; chỉ với ảnh người dùng tải lên */
-  const slide = (dx, dy) => { const i = cur.i, p = X.CONFIG.photosList[i], c = pics[i]; if (!p?.src || !c?.im) return false; const R = ballR(i), r = XMAS.place(c.im.width, c.im.height, 1, 1, p), f = .735 / R; if (r.w > 1.001) p.px = Math.min(1, Math.max(0, p.px - dx * f / (r.w - 1))); if (r.h > 1.001) p.py = Math.min(1, Math.max(0, p.py - dy * f / (r.h - 1))); photo(i); return true; };
-  const ballR = i => { const c = new T.Vector3().setFromMatrixPosition(X.pbs[i].matrix), e = new T.Vector3(.21 * new T.Vector3().setFromMatrixScale(X.pbs[i].matrix).x, 0, 0).applyQuaternion(cam.quaternion).add(c); c.project(cam); e.project(cam); return Math.max(20, Math.hypot((e.x - c.x) * innerWidth / 2, (e.y - c.y) * innerHeight / 2)); };
+  const photo = X.putPhoto;
+  /* kéo thẳng trên tấm ảnh để căn; chỉ với ảnh người dùng tải lên */
+  const slide = (dx, dy) => { const i = cur.i, p = X.CONFIG.photosList[i], im = X.pbs[i]?.userData.im; if (!p?.src || !im) return false; const F = X.frameOf(i), A = F.pw / F.ph, H = 2 * X.PB.ph, r = XMAS.place(im.width, im.height, A, 1, p); if (r.w - A > .001) p.px = Math.min(1, Math.max(0, p.px - dx / H / (r.w - A))); if (r.h > 1.001) p.py = Math.min(1, Math.max(0, p.py - dy / H / (r.h - 1))); photo(i); return true; };
   const cropped = () => { const p = X.CONFIG.photosList[cur.i]; post({ t: "crop", i: cur.i, px: p.px, py: p.py, pz: p.pz }); };
-  let inkT; const redo = () => { const k = cur; if (k.s === "play" || !S[k.s]) return; const r = V.rot, z = C.d; if (k.s === "photos" && X.PB.i === k.i) { X.hint(X.CONFIG.photosList[k.i]?.text || "", true); return; } if (k.s === "cards") return; go(k.s, k.i); V.rot = r; C.d = z; };
+  let inkT; const redo = () => { const k = cur; if (k.s === "play" || !S[k.s]) return; const r = V.rot, z = C.d; if (k.s === "photos" && X.PB.i === k.i) { X.hint(X.CONFIG.photosList[k.i] ? X.capOf(k.i) : "", true); return; } if (k.s === "cards") return; go(k.s, k.i); V.rot = r; C.d = z; };
   addEventListener("message", e => { if (e.origin !== location.origin || e.source !== parent || !e.data?.gs) return; const m = e.data;
     if (m.t === "apply") { if (m.c.photosList.length !== X.pbs.length || m.c.cardsList.length !== X.tags.length || m.c.ticketsList.length !== X.tks.length) return; /* cảnh sắp được dựng lại */ X.apply(m.c); each(X.pbs, (_, i) => photo(i)); if (sel) mark(find(sel) ? sel : null); clearTimeout(inkT); inkT = setTimeout(() => X.fonts().catch(() => {}).then(() => { X.inked(); if (m.redo) redo(); }), m.redo ? 90 : 160); }
     else if (m.t === "go") go(S[m.s] ? m.s : "tree", m.i || 0); else if (m.t === "play") play(); else if (m.t === "mode") { select = m.select; if (!select) mark(null); }
