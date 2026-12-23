@@ -41,6 +41,21 @@ Tất cả nằm trong `data/<môi trường>`: `giangsinh.sqlite` và thư mụ
 
 Mật khẩu được băm bằng scrypt. Chưa có chức năng lấy lại mật khẩu.
 
+## Chạy trên Ubuntu
+
+Không có bước build. Trên máy cũ, đóng gói mã nguồn và (nếu muốn mang theo tài khoản, trang, ảnh) dữ liệu. Dừng server trước khi đóng gói dữ liệu.
+
+    git archive --format=tar.gz --prefix=giang-sinh/ -o ~/giang-sinh.tar.gz HEAD
+    tar czf ~/du-lieu.tar.gz -C data/production .
+    scp ~/giang-sinh.tar.gz ~/du-lieu.tar.gz ten@IP_UBUNTU:~
+
+Trên Ubuntu:
+
+    tar xzf giang-sinh.tar.gz
+    sudo bash giang-sinh/cai-ubuntu.sh --du-lieu ~/du-lieu.tar.gz
+
+Thêm `--ten-mien noel.example.com` để có HTTPS (Caddy), `--cong 9000` để đổi cổng. Cập nhật bản mới: chép gói mã nguồn mới sang rồi chạy lại script với cùng tham số, trừ `--du-lieu`. Script cài vào `/opt/giang-sinh`, dữ liệu ở `/var/lib/giang-sinh`, chạy nền bằng systemd.
+
 ## Đưa ra internet
 
 Đặt server sau HTTPS (Caddy, nginx hoặc Cloudflare Tunnel), rồi sửa `config/production.json`: `"publicUrl": "https://ten-mien"`, `"trustProxy": true`.
