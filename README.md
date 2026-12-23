@@ -27,6 +27,8 @@ Cấu hình nằm ở `config/development.json` và `config/production.json`. T�
 - `/` giới thiệu, `/dang-ky`, `/dang-nhap`, `/cua-toi` danh sách trang, `/sua/<id>` editor, `/mau` bản mẫu
 - `/<đường-dẫn-tự-đặt>` trang đã chia sẻ
 
+Mức đồ họa Cao (`fx.quality`) có bóng đổ từ nến và mặt trăng, mặt bàn phản chiếu, kính khúc xạ. Mặc định tự chọn: máy chậm tự về Tiêu chuẩn.
+
 Dán ảnh thẳng vào editor được (phím tắt trên máy tính, ô chạm giữ trên điện thoại). Chạm vào vật thể trên cảnh rồi bấm Xóa để bỏ. Hộp quà chỉ có một vé thì bỏ qua bước chọn.
 
 Ảnh tải lên căn được vị trí và độ phóng (`px`, `py`, `pz` trong danh sách ảnh và thiệp).

@@ -78,7 +78,7 @@ const sections = [
   { id: "fire", label: "Pháo hoa", scene: "fire", fields: [
     N("count", "Số quả", 16, 4, 28, 1), N("size", "Cỡ quả", 1, .5, 1.8), C("c1", "Màu 1", [1, .52, .13]), C("c2", "Màu 2", [1, .13, .09]), C("c3", "Màu 3", [1, .74, .42]), C("c4", "Màu 4", [.20, .85, .42]), C("c5", "Màu 5", [1, .30, .22]) ] },
   { id: "fx", label: "Màu phim và hiệu ứng", scene: "tree", fields: [
-    N("expo", "Độ sáng", 1, .5, 1.8), N("sat", "Độ rực màu", 1, 0, 1.8), N("warm", "Ấm lạnh", 0, -1, 1), N("bloom", "Vầng sáng", 1, 0, 2.5), N("vig", "Tối bốn góc", 1, 0, 2), N("grain", "Hạt phim", 1, 0, 3), N("wave", "Sóng xung kích và tia sáng", 1, 0, 1.6), N("shake", "Rung máy quay", 1, 0, 1.5) ] },
+    E("quality", "Mức đồ họa", "auto", [["auto", "Tự chọn"], ["high", "Cao"], ["std", "Tiêu chuẩn"]], "Tự chọn: máy mạnh chạy mức Cao có bóng đổ và phản chiếu thật, máy yếu tự về Tiêu chuẩn cho mượt."), N("expo", "Độ sáng", 1, .5, 1.8), N("sat", "Độ rực màu", 1, 0, 1.8), N("warm", "Ấm lạnh", 0, -1, 1), N("bloom", "Vầng sáng", 1, 0, 2.5), N("vig", "Tối bốn góc", 1, 0, 2), N("grain", "Hạt phim", 1, 0, 3), N("wave", "Sóng xung kích và tia sáng", 1, 0, 1.6), N("shake", "Rung máy quay", 1, 0, 1.5) ] },
   { id: "audio", label: "Nhạc và âm thanh", scene: "tree", fields: [
     E("song", "Bản nhạc hộp nhạc", "silent", [["silent", "Đêm thánh vô cùng"], ["jingle", "Jingle Bells"], ["wish", "We Wish You a Merry Christmas"], ["tannen", "O Christmas Tree"], ["none", "Không có nhạc"]]),
     N("music", "Âm lượng nhạc", 1, 0, 2), N("tempo", "Nhịp", 1, .6, 1.6), N("pitch", "Cao độ", 0, -12, 7, 1, "nửa cung"), N("sfx", "Âm lượng tiếng động", 1, 0, 1.5) ] },
