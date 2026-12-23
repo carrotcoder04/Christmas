@@ -68,6 +68,7 @@ const sections = [
   { id: "gift", label: "Hộp quà", scene: "gift", fields: [
     X("paper", "Giấy gói", "#7c1a16"), X("motif", "Họa tiết giấy", "#e8d3a8"), C("ribbon", "Ruy băng và nơ", [.80, .66, .42]),
     N("size", "Cỡ hộp", 1, .7, 1.25),
+    at("tickets", H("Quà trong hộp")), at("tickets", E("item", "Món quà", "ticket", [["ticket", "Vé hẹn"], ["flowers", "Đóa hoa hồng"]], "Đóa hoa: hoa bay ra khỏi hộp, tên quà lấy từ vé đầu tiên ở mục Vé hẹn.")), at("tickets", C("rose", "Màu hoa", [.52, .010, .032])), at("tickets", X("wrap", "Giấy gói hoa", "#f7dfe2")),
     at("lamps", H("Đèn trời bay ra")), at("lamps", C("lamp", "Màu đèn trời", [1, .541, .20])), at("lamps", N("lamps", "Lượng đèn trời", 1, 0, 1)) ] },
   { id: "tickets", label: "Vé hẹn", scene: "tickets", list: "tickets", fields: [
     T("head", "Dòng đầu vé", "Vé mời một người, đi cùng mình", 44), T("stamp", "Dấu khi đã chọn", "Đã chọn", 12), X("ink", "Màu mực viết tay", "#22304f"), X("print", "Màu mực in", "#3a2418") ] },
@@ -139,7 +140,7 @@ const normalize = (raw, opt = {}) => {
   const c = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}, o = { v: 1 };
   const img = v => typeof v === "string" && (/^\/u\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(v) || (opt.local && /^data:image\//.test(v))) ? v : null;
   for (const s of sections) { o[s.id] = {}; const src = c[s.id] && typeof c[s.id] === "object" ? c[s.id] : {}; for (const f of s.fields) if (f.k) o[s.id][f.k] = one(f, Object.hasOwn(src, f.k) ? src[f.k] : undefined); }
-  for (const k in lists) { const L = lists[k], a = Array.isArray(c[k]) ? c[k].slice(0, L.max) : L.def; o[k + "List"] = a.filter(x => x && typeof x === "object").map(x => Object.fromEntries(L.fields.map(f => [f.k, f.t === "image" ? img(x[f.k]) : one(f, x[f.k])]))); if (o[k + "List"].length < L.min) o[k + "List"] = L.def.slice(0, L.min).map(x => ({ ...x })); }
+  for (const k in lists) { const L = lists[k], a = (Array.isArray(c[k + "List"]) ? c[k + "List"] : Array.isArray(c[k]) ? c[k] : L.def).slice(0, L.max); o[k + "List"] = a.filter(x => x && typeof x === "object").map(x => Object.fromEntries(L.fields.map(f => [f.k, f.t === "image" ? img(x[f.k]) : one(f, x[f.k])]))); if (o[k + "List"].length < L.min) o[k + "List"] = L.def.slice(0, L.min).map(x => ({ ...x })); }
   /* bộ màu nút đầu tiên (giấy kem, giấy nâu) đã thay bằng đỏ và xanh thông */
   if (o.ui.tag1 === "#f6e8cb" && o.ui.tag2 === "#cfa878" && o.ui.tagInk === "#2a2036" && o.ui.seal === "#a3231b") for (const f of sections[1].fields) if (/^(tag1|tag2|tagInk|seal)$/.test(f.k)) o.ui[f.k] = f.def;
   /* hai bộ màu gốc trước đây của trang cuối: giấy kem, hồng phấn */
@@ -153,7 +154,7 @@ const normalize = (raw, opt = {}) => {
   return o;
 };
 /* danh sách ảnh, thiệp, vé nằm ở photosList, cardsList, ticketsList; nhận cả hai cách viết khi đọc vào */
-const read = (raw, opt) => { if (raw && typeof raw === "object" && !Array.isArray(raw)) { raw = { ...raw }; for (const k in lists) if (Array.isArray(raw[k + "List"])) raw[k] = raw[k + "List"]; } const n = normalize(raw, opt); return n; };
+const read = (raw, opt) => { return normalize(raw, opt); };
 const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
 const value = (f, v) => f.t === "color" ? (f.css ? null : v === f.def ? f.lit : lin(v).map(x => x * f.g)) : f.t === "toggle" ? +v : f.t === "range" ? v : null;
 return { sections, objects, extras, lists, presets, STAMPS, FRAMES, FRAME, place, normalize: read, value, lin, defaults: () => read({}) };
