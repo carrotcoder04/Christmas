@@ -31,7 +31,8 @@ const main = () => {
     fire() { S.snow(); view("fire"); fw = 0; },
     end() { room(); view("end"); X.set("mode", "show"); },
     twist() { room(); view("twist"); X.inSnow.visible = X.big.visible = true; X.inSnow.material.uniforms.k.value = 1; X.G2.al.value = .9; X.G2.crack.value = .15; un.lens.value = 1; X.FP.z = .9; X.TS.c = X.TS.n = 0; X.TS.b = .2; X.set("mode", "twist"); X.hint(X.W("t4")); },
-    out() { room(); X.TK.pick = 0; X.showOut(); X.set("mode", "end"); X.acts([X.W("bCopy"), () => {}], [X.W("bAgain"), () => go("intro")]); }
+    stars() { room(); X.TK.pick = 0; X.set("mode", "stars"); X.showOut(false, () => { X.endUI(); X.acts([X.W("bCopy"), () => {}], [X.W("bAgain"), () => go("stars")]); }); },
+    out() { room(); X.TK.pick = 0; X.showOut(true); X.set("mode", "end"); X.acts([X.W("bCopy"), () => {}], [X.W("bAgain"), () => go("intro")]); }
   };
   let timers = []; const later = (ms, f) => timers.push(setTimeout(f, ms));
   const fly = () => { if (cur.s !== "santa") return; if (!X.buildSleigh()) return later(300, fly); X.FL.route = null; X.FL.dur = X.FL.dur0; X.FL.t = 0; X.FL.b = 0; X.FL.on = true; };
@@ -77,7 +78,7 @@ const main = () => {
   const vague = e => !e || !e.name || e === E.tree || e === E.forest || e === E.mount || e === E.globe;
   /* đọc ô vuông quanh điểm chạm: trúng món nào lấy món đó; ngón tay to thì cho phép lệch vài điểm tới món nhỏ gần nhất */
   const probe = (x, y, tol) => { idPass(pRT, [PR - Math.floor(x), PR - (innerHeight - 1 - Math.floor(y)), innerWidth, innerHeight], innerHeight / Math.max(1, U.res.value.y)); gl.readRenderTargetPixels(pRT, 0, 0, PN, PN, pPx); const get = (i, j) => { const q = ((PR + j) * PN + PR + i) * 4; return { e: list[pPx[q]], n: pPx[q + 1] - 1 }; }; let r = get(0, 0), bd = tol * tol + .5; if (tol && vague(r.e)) for (let j = -tol; j <= tol; j++) for (let i = -tol; i <= tol; i++) { const d = i * i + j * j; if (d >= bd) continue; const q = get(i, j); if (q.e && !vague(q.e)) { bd = d; r = q; } } return r; };
-  const pick = (x, y, tol = 3) => { if (cur.s === "out") return { sec: "text" }; const { e, n } = probe(x, y, tol); let r = e || E.sky; const isRoom = U.room.value > .5; aim(x, y);
+  const pick = (x, y, tol = 3) => { if (cur.s === "out") return { sec: "text" }; if (cur.s === "stars") return { sec: "photos" }; const { e, n } = probe(x, y, tol); let r = e || E.sky; const isRoom = U.room.value > .5; aim(x, y);
     if (X.TK.on) return r.sec === "tickets" ? { ...r, hl: r } : { sec: "tickets" };
     if (cur.s === "cards" || cur.s === "photos") return { sec: cur.s, i: cur.i };
     if (r === E.sky) { if (X.CONFIG.sky.moon && !isRoom && ray.ray.direction.angleTo(X.mdir) < X.moonR() + .002) r = TG["sky.moon"]; else return cur.s === "fire" ? { sec: "fire" } : { sec: "sky" }; }

@@ -14,7 +14,7 @@ const api = async (m, p, b, o = {}) => { const r = await fetch(p, { method: m, h
 
 const NAV = [["Nội dung", [["presets", "Bộ màu"], "text", ["photos", "Ảnh treo trên cây"], ["cards", "Thiệp trên cây"], "tickets"]], ["Cảnh 3D", ["globe", "room", ["objects", "Đồ vật"], "tree", "sky", "land", "santa", "gift", "snow", "fire"]], ["Giao diện và kịch bản", ["ui", "words", "fx", "audio", "flow"]]];
 const label = id => S.find(s => s.id === id)?.label || NAV.flatMap(n => n[1]).find(x => x[0] === id)?.[1];
-const SC = [["intro", "Mở đầu"], ["tree", "Cây thông"], ["cards", "Thiệp"], ["photos", "Ảnh"], ["forest", "Khu rừng"], ["santa", "Ông già Noel"], ["gift", "Hộp quà"], ["lamps", "Đèn trời"], ["tickets", "Vé hẹn"], ["snow", "Chữ trên tuyết"], ["fire", "Pháo hoa"], ["end", "Thiệp kết"], ["twist", "Cú lật"], ["out", "Trang cuối"]];
+const SC = [["intro", "Mở đầu"], ["tree", "Cây thông"], ["cards", "Thiệp"], ["photos", "Ảnh"], ["forest", "Khu rừng"], ["santa", "Ông già Noel"], ["gift", "Hộp quà"], ["lamps", "Đèn trời"], ["tickets", "Vé hẹn"], ["snow", "Chữ trên tuyết"], ["fire", "Pháo hoa"], ["end", "Thiệp kết"], ["twist", "Cú lật"], ["stars", "Ảnh bằng sao"], ["out", "Trang cuối"]];
 const HOME = { photos: "photos", cards: "cards", objects: "intro" };
 
 /* ---------- khung ---------- */
