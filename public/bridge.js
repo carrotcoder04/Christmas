@@ -39,7 +39,7 @@ const main = () => {
   const go = (s, i = 0) => { timers.forEach(clearTimeout); timers = []; if (cur.s !== s) zoom = 1; cur = { s, i }; S[s](i); V.rot = s === "tree" ? V.rot : 0; if (sel && !find(sel)) mark(null); hov = null; hl = null; post({ t: "scene", s, i }); };
   /* chạy từ đầu như người xem thật */
   const play = () => { timers.forEach(clearTimeout); timers = []; cur = { s: "play", i: 0 }; mark(null); base(); X.set("musicOn", false); post({ t: "scene", s: "play" }); };
-  setInterval(() => { if (document.hidden) return; if (cur.s === "santa" && !X.FL.on) fly(); if (cur.s === "fire" && --fw < 0) { fw = 6; X.volley(Math.max(3, Math.round(X.CONFIG.fire.count / 3)), 2.4, true); } }, 500);
+  setInterval(() => { if (document.hidden) return; if (cur.s === "santa" && !X.FL.on) fly(); if (cur.s === "fire" && --fw < 0) { fw = X.CONFIG.fire.heart ? 12 : 6; X.volley(Math.max(3, Math.round(X.CONFIG.fire.count / 3)), 2.4, true); if (X.CONFIG.fire.heart) later(2600, () => { if (cur.s === "fire") X.heartFire(); }); } }, 500);
   let lt = performance.now(); const tick = n => { requestAnimationFrame(tick); const d = Math.min(.05, (n - lt) / 1000); lt = n; if (cur.s === "lamps") { X.LT.value += d; if (X.LT.value > 24) X.LT.value = 5; } hover(n); };
 
   /* ---------- chọn và dời đồ vật ---------- */

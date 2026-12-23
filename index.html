@@ -1005,13 +1005,13 @@ const copyMsg=()=>{ const no=()=>hint(W("noCopy")),ok=()=>hint(W("copied")),t=W(
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old(); };
 const toSnow=(auto)=>{ if(auto!==true&&mode!=="stub")return;mode="busy";notice("");acts();hint("");noise(.3,.08,3000,1200);if(BQ.g.visible){tw(BQ.out,"v",1,1.1,x=>x*x);tw(BQ.rain.material.uniforms.al,"value",0,1.2);}else if(TK.on&&TK.pick>=0)tw(tks[TK.pick].userData.a,"v",2,.8,x=>x*x);tw(V,"dof",0,1);tw(U.star,"value",.8,3);
   after(BQ.g.visible?1.2:.8,()=>{TK.on=false;BQ.g.visible=BQ.rain.visible=false;tks.forEach(m=>m.visible=false);tw(C,"d",SHOT.tree()[0]*1.1,3.6);tw(C,"p",-.02,3.6);tw(C,"tz",0,3.6);tw(C,"ty",13,4.2);});after(3.3,()=>{if(CONFIG.santa.on)flyby();});
-  const F=CONFIG.flow,t0=F.snow?0:-8.4;if(F.snow){after(6.6,()=>{gift.visible=false;flor.visible=CONFIG.snow.sprig;FLO.v=0;after(6.4/CONFIG.snow.speed,()=>tw(FLO,"v",1,1.4,OUT));tw(fall.material.uniforms.k,"value",.45,3);go("name",4.4);});
+  const F=CONFIG.flow,hf=F.fire&&CONFIG.fire.heart,te=hf?26.8:F.fire?24.4:23.2,t0=F.snow?0:-8.4;if(F.snow){after(6.6,()=>{gift.visible=false;flor.visible=CONFIG.snow.sprig;FLO.v=0;after(6.4/CONFIG.snow.speed,()=>tw(FLO,"v",1,1.4,OUT));tw(fall.material.uniforms.k,"value",.45,3);go("name",4.4);});
   after(9.6,()=>{tw(U.write,"value",1,4.4/CONFIG.snow.speed,LIN);for(let i=0;i<14;i++)after(i*.31,()=>noise(.22,.05,1400,2600));});}
   const lag=F.snow&&CONFIG.snow.speed<1?4.4/CONFIG.snow.speed-4.4:0,later=(s,f)=>after(s+t0+lag,f);later(15.4,()=>{ go("tree",3.4);tw(C,"d",Math.max(fit(3.85,5.1),cam.aspect>1.8?17:19),3.4);tw(C,"p",.135,3.4);tw(C,"ty",4.0,3.4);tw(C,"tz",1.6,3.4);gift.visible=false;tw(U.star,"value",1.7,2);if(F.fire){after(1.6,()=>{tw(C,"ty",8.4,3.4);tw(C,"p",-.03,3.4);});after(2.2,()=>volley(CONFIG.fire.count,4.6,true));} });
-  later(20.2,()=>{ U.star.value=2.3;tw(U.star,"value",1,2.5,OUT);shock(STAR,1.2,2.4);waveGo(40,3,1.3);if(F.fire)after(2.8,heartFire); });
-  later(F.fire?26.8:23.2,()=>tw(mOut.uniforms.veil,"value",.96,1.5,x=>x*x));later(F.fire?28.3:24.7,()=>{ const pk=[CONFIG.text.close1,TK.pick>=0?W("date",{v:CONFIG.ticketsList[TK.pick].t}):CONFIG.text.close2];lamps.visible=flor.visible=false;LT.value=-1;tags.forEach(m=>m.visible=false);pbs.forEach(m=>m.visible=false);desk(pk);inRoom(true);mini();globe.rotation.y=0;G.sh.value=G.sp.value=G.drop.value=G.crack.value=0;glass.visible=true;PW.pa.value=0;U.star.value=.7;U.lit.value=1;U.write.value=0;
+  later(20.2,()=>{ U.star.value=2.3;tw(U.star,"value",1,2.5,OUT);shock(STAR,1.2,2.4);waveGo(40,3,1.3);if(hf)after(2.8,heartFire); });
+  later(te,()=>tw(mOut.uniforms.veil,"value",.96,1.5,x=>x*x));later(te+1.5,()=>{ const pk=[CONFIG.text.close1,TK.pick>=0?W("date",{v:CONFIG.ticketsList[TK.pick].t}):CONFIG.text.close2];lamps.visible=flor.visible=false;LT.value=-1;tags.forEach(m=>m.visible=false);pbs.forEach(m=>m.visible=false);desk(pk);inRoom(true);mini();globe.rotation.y=0;G.sh.value=G.sp.value=G.drop.value=G.crack.value=0;glass.visible=true;PW.pa.value=0;U.star.value=.7;U.lit.value=1;U.write.value=0;
     [C.d,C.p,C.ty,C.tz]=SHOT.end();const d=C.d;C.d=d*.52;C.ty=2.1;C.az=.22;shot="end";tw(C,"d",d,6.5,OUT);tw(C,"ty",SHOT.end()[2],6.5,OUT);tw(C,"az",0,6.5,OUT);tw(mOut.uniforms.veil,"value",0,1.8,OUT);sockHit(.5); });
-  const fx=F.fire?3.6:0;
+  const fx=te-23.2;
   if(!F.twist){later(33+fx,()=>{musicOn=false;mode="end";$("info").classList.add("on");acts(...(TK.pick>=0?[[W("bCopy"),copyMsg]]:[]),[W("bAgain"),reset]);});return;}
   later(30.8+fx,()=>{ inSnow.visible=true;tw(inSnow.material.uniforms.k,"value",1,6,x=>x*x);musicOn=false; });
   later(33.4+fx,()=>hint(W("t1")));
@@ -1072,9 +1072,9 @@ const starShow=()=>{ const {u}=END,L=CONFIG.photosList.map((_,i)=>i).filter(i=>p
   let t=.2;const at=(s,f)=>after(s,f);at(t,()=>{musicOn=true;END.on=true;document.body.classList.add("sky");tw(u.al,"value",1,2.2);noise(3,.05,500,2400);});t+=2.7;
   if(L.length){set("A",L[0]);set("B",L[0]);at(t,()=>{tw(u.g,"value",1,2.6,LIN);chime(6);noise(2.2,.07,1200,5200);});t+=2.2;at(t,()=>cap(L[0]));t+=2.6;
     for(let n=1;n<L.length;n++){const i=L[n],p=L[n-1];at(t,()=>{set("A",p);set("B",i);u.sw.value=0;tw(u.sw,"value",1,2,LIN);hint("");chime(5);noise(1.4,.05,2400,900);});t+=1.7;at(t,()=>cap(i));t+=2.3;}}
-  at(t,()=>{hint("");tw(u.he,"value",1,2.2,LIN);chime(6);noise(1.8,.06,900,3200);});t+=2.1;
-  for(let b=0;b<4;b++)at(t+b*.92,()=>{heart();u.bt.value=1;after(.24,()=>u.bt.value=.6);});t+=3.6;
-  at(t,()=>{u.bt.value=1.4;tw(u.ex,"value",1,2.6,LIN);chime(6);noise(2.6,.12,400,5200);if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}});return t+1.7; };
+  if(CONFIG.flow.heart){ at(t,()=>{hint("");tw(u.he,"value",1,2.2,LIN);chime(6);noise(1.8,.06,900,3200);});t+=2.1;
+  for(let b=0;b<4;b++)at(t+b*.92,()=>{heart();u.bt.value=1;after(.24,()=>u.bt.value=.6);});t+=3.6; }
+  at(t,()=>{hint("");u.bt.value=1.4;tw(u.ex,"value",1,2.6,LIN);chime(6);noise(2.6,.12,400,5200);if(navigator.vibrate)try{navigator.vibrate(40);}catch(e){}});return t+1.7; };
 /* quick: đi thẳng tới lúc cuối, dùng trong editor */
 const showOut=(quick,done)=>{ $("o1").textContent=CONFIG.text.outside;$("o2").textContent=TK.pick>=0?W(solo()?"chosen1":"chosen",{v:CONFIG.ticketsList[TK.pick].t}):"";bearHold();starSky();const B=document.body.classList;B.add("out");const sky=CONFIG.ui.outArt==="bear"&&CONFIG.flow.stars,say=()=>{B.add("say");$("sr").textContent=CONFIG.text.outside;setTimeout(meteors,900);};
   if(!sky||quick){if(sky){const u=END.u;END.on=true;B.add("sky");u.al.value=u.g.value=u.he.value=u.ex.value=1;}say();if(done)after(4.2,done);return;}
