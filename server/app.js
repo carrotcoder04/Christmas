@@ -1,6 +1,6 @@
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto"), zlib = require("node:zlib"), { promisify } = require("node:util");
-const XMAS = require("../schema.js"), pages = require("./pages.js");
+const deviceOf = require("./device.js"), XMAS = require("../schema.js"), pages = require("./pages.js");
 const scrypt = promisify(crypto.scrypt), br = promisify(zlib.brotliCompress), gz = promisify(zlib.gzip);
 const DAY = 864e5, SESSION = 30 * DAY, MB = 1 << 20;
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".woff2": "font/woff2", ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
@@ -60,6 +60,11 @@ module.exports = (cfg, db) => {
   const gc = () => { const used = new Set(); for (const s of db.all("SELECT draft,live,thumb FROM sites")) for (const m of `${s.draft} ${s.live} ${s.thumb}`.matchAll(/\/u\/([a-f0-9]{32}\.\w+)/g)) used.add(m[1]); for (const i of db.all("SELECT name FROM images WHERE created<?", Date.now() - DAY)) if (!used.has(i.name)) { db.run("DELETE FROM images WHERE name=?", i.name); fs.rm(path.join(db.uploads, i.name), { force: true }, () => {}); } };
   gc(); setInterval(gc, DAY).unref();
 
+  /* ---------- thông báo chọn vé ---------- */
+  const ears = new Map(); /* các cửa sổ đang mở của từng tài khoản */
+  const picks = u => ({ items: db.all("SELECT p.id,p.site_id site,s.title,p.ticket,p.prev,p.device,p.own,p.seen,p.updated FROM picks p JOIN sites s ON s.id=p.site_id WHERE s.user_id=? ORDER BY p.updated DESC LIMIT 60", u).map(x => ({ ...x, own: !!x.own, seen: !!x.seen })), unread: db.get("SELECT COUNT(*) n FROM picks p JOIN sites s ON s.id=p.site_id WHERE s.user_id=? AND p.seen=0", u).n });
+  const ring = u => { for (const r of ears.get(u) || []) r.write(`data: ${JSON.stringify(picks(u))}\n\n`); };
+  const beat = setInterval(() => { for (const l of ears.values()) for (const r of l) r.write(": \n\n"); }, 25e3); beat.unref();
   const api = async (req, res, p, url) => {
     if (req.method !== "GET") { const o = req.headers.origin; if (o) { let h; try { h = new URL(o).host; } catch {} if (h !== req.headers.host && o !== cfg.publicUrl) throw new Bad(403, "Yêu cầu đến từ trang khác nên bị từ chối."); } else if (req.headers["sec-fetch-site"] && !/^(same-origin|none)$/.test(req.headers["sec-fetch-site"])) throw new Bad(403, "Yêu cầu đến từ trang khác nên bị từ chối."); }
     const R = req.method + " " + p;
@@ -68,8 +73,16 @@ module.exports = (cfg, db) => {
       const h = await hashPw(pw); let r; try { r = db.run("INSERT INTO users(username,hash,created) VALUES(?,?,?)", n, h, Date.now()); } catch (e) { if (/UNIQUE/.test(e.message)) throw new Bad(409, "Tên đăng nhập này đã có người dùng.", { field: "username" }); throw e; } signIn(req, res, Number(r.lastInsertRowid)); return send(res, 201, { username: n }); }
     if (R === "POST /api/login") { const b = await json(req), n = String(b.username || "").trim().toLowerCase().slice(0, 40), pw = String(b.password || "").slice(0, 200); limit("in:" + ip(req), 40, 6e5); limit("in:" + ip(req) + ":" + n, 8, 6e5);
       const u = db.get("SELECT * FROM users WHERE username=?", n), ok = await checkPw(pw, u ? u.hash : DUMMY); if (!u || !ok) throw new Bad(401, "Tên đăng nhập hoặc mật khẩu chưa đúng."); hits.delete("in:" + ip(req) + ":" + n); signIn(req, res, u.id); return send(res, 200, { username: u.username }); }
+    /* người xem không cần tài khoản. Tên vé lấy từ bản đã đăng, không tin chữ gửi lên. Không lưu địa chỉ IP. */
+    if (R === "POST /api/pick") { limit("pick:" + ip(req), 40, 6e5); const b = await json(req), s = db.get("SELECT id,user_id,live FROM sites WHERE slug=? AND live IS NOT NULL", String(b.slug || "").slice(0, 40)); if (!s) throw new Bad(404, "Trang này không còn được chia sẻ."); const c = XMAS.normalize(JSON.parse(s.live)); if (!c.flow.notify) return send(res, 200, {}); if (!/^[a-f0-9]{32}$/.test(b.vid || "")) throw new Bad(400, "Yêu cầu không đúng định dạng.");
+      const L = c.ticketsList, k = L[b.i]?.t === b.t ? L[b.i] : L.find(x => x.t === b.t); if (!Number.isInteger(b.i) || !k) throw new Bad(400, "Vé này không còn nữa."); const v = sha(s.id + b.vid), old = db.get("SELECT ticket,prev FROM picks WHERE site_id=? AND visitor=?", s.id, v), own = +(userOf(req)?.id === s.user_id);
+      if (old && old.ticket === k.t) return send(res, 200, {}); if (!old && db.get("SELECT COUNT(*) n FROM picks WHERE site_id=?", s.id).n >= 500) return send(res, 200, {});
+      db.run("INSERT INTO picks(site_id,visitor,ticket,prev,device,own,seen,updated) VALUES(?,?,?,NULL,?,?,0,?) ON CONFLICT(site_id,visitor) DO UPDATE SET prev=ticket,ticket=excluded.ticket,device=excluded.device,own=excluded.own,seen=0,updated=excluded.updated", s.id, v, k.t, deviceOf(req.headers["user-agent"], b.model), own, Date.now()); ring(s.user_id); return send(res, 201, {}); }
     const u = userOf(req); if (R === "POST /api/logout") { if (u) db.run("DELETE FROM sessions WHERE token=?", sha(u.token)); res.setHeader("Set-Cookie", cookie(req, "", 0)); return send(res, 200, {}); }
     if (!u) throw new Bad(401, "Phiên đăng nhập đã hết. Đăng nhập lại nhé.");
+    if (R === "GET /api/picks") return send(res, 200, picks(u.id));
+    if (R === "POST /api/picks/seen") { db.run("UPDATE picks SET seen=1 WHERE seen=0 AND site_id IN (SELECT id FROM sites WHERE user_id=?)", u.id); ring(u.id); return send(res, 200, {}); }
+    if (R === "GET /api/events") { const l = ears.get(u.id) || new Set(); if (l.size >= 12) throw new Bad(429, "Đang mở quá nhiều cửa sổ."); ears.set(u.id, l); l.add(res); res.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-store", "X-Accel-Buffering": "no" }); res.write(`retry: 3000\ndata: ${JSON.stringify(picks(u.id))}\n\n`); req.on("close", () => { l.delete(res); if (!l.size && ears.get(u.id) === l) ears.delete(u.id); }); return; }
     if (R === "GET /api/sites") return send(res, 200, { sites: db.all("SELECT * FROM sites WHERE user_id=? ORDER BY updated DESC", u.id).map(s => pubSite(s, req)) });
     if (R === "POST /api/sites") { const b = await json(req); if (db.get("SELECT COUNT(*) n FROM sites WHERE user_id=?", u.id).n >= 50) throw new Bad(409, "Mỗi tài khoản có tối đa 50 trang. Xóa bớt trang cũ rồi tạo tiếp."); const from = b.from ? own(u, b.from) : null, id = rid(8), now = Date.now();
       db.run("INSERT INTO sites(id,user_id,title,draft,thumb,created,updated) VALUES(?,?,?,?,?,?,?)", id, u.id, title(from ? "Bản sao của " + from.title : b.title), from ? from.draft : JSON.stringify(XMAS.defaults()), from ? from.thumb : null, now, now); return send(res, 201, { id }); }
@@ -115,6 +128,6 @@ module.exports = (cfg, db) => {
     try { await route(req, res); } catch (e) { const known = e instanceof Bad; if (!known) console.error(new Date().toISOString(), req.method, req.url, e); if (res.headersSent) return res.destroy();
       const status = known ? e.status : 500, msg = known ? e.message : "Server gặp lỗi. Thử lại sau ít phút."; if (req.url.startsWith("/api/")) return send(res, status, { error: msg, ...(e.extra || {}) }); html(req, res, n => P.oops(n, status, msg), status).catch(() => res.destroy()); } });
   server.headersTimeout = 15e3; server.requestTimeout = 6e4;
-  server.stop = () => { clearInterval(sweep); for (const w of watcher) w.close(); for (const r of live) r.end(); };
+  server.stop = () => { clearInterval(sweep); clearInterval(beat); for (const l of ears.values()) for (const r of l) r.end(); for (const w of watcher) w.close(); for (const r of live) r.end(); };
   return server;
 };

@@ -16,6 +16,7 @@ module.exports = dataDir => {
   CREATE TABLE IF NOT EXISTS sites(id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, title TEXT NOT NULL, slug TEXT UNIQUE COLLATE NOCASE,
     draft TEXT NOT NULL, live TEXT, rev INTEGER NOT NULL DEFAULT 1, live_rev INTEGER, thumb TEXT, views INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, updated INTEGER NOT NULL, published INTEGER);
   CREATE INDEX IF NOT EXISTS sites_user ON sites(user_id, updated);
+  CREATE TABLE IF NOT EXISTS picks(id INTEGER PRIMARY KEY, site_id TEXT NOT NULL REFERENCES sites(id) ON DELETE CASCADE, visitor TEXT NOT NULL, ticket TEXT NOT NULL, prev TEXT, device TEXT NOT NULL, own INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL DEFAULT 0, updated INTEGER NOT NULL, UNIQUE(site_id, visitor));
   CREATE TABLE IF NOT EXISTS images(name TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, size INTEGER NOT NULL, created INTEGER NOT NULL);`);
   const memo = new Map(), q = s => { let p = memo.get(s); if (!p) memo.set(s, p = db.prepare(s)); return p; };
   return { get: (s, ...a) => q(s).get(...a), all: (s, ...a) => q(s).all(...a), run: (s, ...a) => q(s).run(...a), close: () => db.close(), uploads: path.join(dataDir, "uploads") };

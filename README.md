@@ -57,3 +57,12 @@ Mật khẩu được băm bằng scrypt. Chưa có chức năng lấy lại m�
 - Mô hình xe tuần lộc: "Santa, NORAD Santa Tracker" của tenslant44, CC BY 4.0, đã chỉnh sửa. Phải giữ dòng ghi nguồn (nút "i" ở màn hình cuối).
 - three.js r160 (MIT), qrcode-generator của Kazuhiko Arase (MIT), phông chữ theo SIL OFL lấy từ Fontsource.
 - Ảnh mẫu lấy từ bộ dữ liệu của scikit-image.
+
+## Thông báo chọn vé
+
+Khi người xem bấm "Chọn vé này" trên link đã chia sẻ, chuông ở trang danh sách và trong editor báo ngay vé và loại máy. Người xem được báo trước việc này trên màn hình chọn vé.
+
+- Trình duyệt không cho web biết tên riêng của máy ("iPhone của Lan"), chỉ biết loại máy và trình duyệt.
+- Mỗi trình duyệt tính là một người xem; chọn lại thì thông báo cũ được cập nhật. Không lưu địa chỉ IP.
+- Tắt ở editor, mục Kịch bản, "Báo cho tôi khi người xem chọn vé".
+- Thông báo của hệ điều hành chỉ bật được khi mở bằng `localhost` hoặc `https`.
