@@ -35,7 +35,7 @@ const sections = [
     N("radius", "Bo góc nút", 3, 0, 24, 1, "px"), H("Chữ"), N("size", "Cỡ chữ", 1, .8, 1.3), E("font", "Phông giao diện", "EB Garamond", SERIF), E("hand", "Phông viết tay", "Mynerve", HAND),
     N("shade", "Nền tối sau chữ", .6, 0, 1), E("align", "Vị trí chữ và nút", "center", [["left", "Trái"], ["center", "Giữa"], ["right", "Phải"]]), B("sound", "Nút bật tắt tiếng"),
     at("out", H("Trang cuối cùng")),
-    at("out", X("outBg", "Nền giấy", "#f4ebda")), at("out", X("outInk", "Màu mực", "#22304f")), at("out", X("outSub", "Màu dòng vé đã chọn", "#8e2218")) ] },
+    at("out", E("outArt", "Phông nền", "bear", [["bear", "Gấu bông đợi"], ["plain", "Trơn"]])), at("out", X("outBg", "Màu nền", "#ffd7df")), at("out", X("outInk", "Màu mực", "#6a2140")), at("out", X("outSub", "Màu dòng vé đã chọn", "#b52a50")) ] },
   { id: "globe", label: "Quả cầu tuyết", scene: "intro", fields: [
     C("wood", "Gỗ đế", [.145, .058, .030], .45), C("brass", "Đồng viền đế", [.46, .28, .11], .8), C("ground", "Tuyết trong cầu", [.60, .72, .95]),
     N("flakes", "Lượng tuyết trong cầu", .6, 0, 1), N("speed", "Tốc độ tuyết", 1, 0, 3), N("hold", "Thời gian giữ tay để vỡ", 2.4, 1, 5, .1, "giây") ] },
@@ -142,6 +142,8 @@ const normalize = (raw, opt = {}) => {
   for (const k in lists) { const L = lists[k], a = Array.isArray(c[k]) ? c[k].slice(0, L.max) : L.def; o[k + "List"] = a.filter(x => x && typeof x === "object").map(x => Object.fromEntries(L.fields.map(f => [f.k, f.t === "image" ? img(x[f.k]) : one(f, x[f.k])]))); if (o[k + "List"].length < L.min) o[k + "List"] = L.def.slice(0, L.min).map(x => ({ ...x })); }
   /* bộ màu nút đầu tiên (giấy kem, giấy nâu) đã thay bằng đỏ và xanh thông */
   if (o.ui.tag1 === "#f6e8cb" && o.ui.tag2 === "#cfa878" && o.ui.tagInk === "#2a2036" && o.ui.seal === "#a3231b") for (const f of sections[1].fields) if (/^(tag1|tag2|tagInk|seal)$/.test(f.k)) o.ui[f.k] = f.def;
+  /* trang cuối từng là giấy kem trơn */
+  if (o.ui.outBg === "#f4ebda" && o.ui.outInk === "#22304f" && o.ui.outSub === "#8e2218") for (const f of sections[1].fields) if (/^out(Bg|Ink|Sub)$/.test(f.k)) o.ui[f.k] = f.def;
   /* ảnh trên cây từng nằm trong quả cầu phủ sương: đổi những câu gốc còn nhắc tới quả cầu */
   for (const [k, was, now] of [["tree", "Trên cây có {a} tấm thiệp và {b} quả cầu ảnh", "Trên cây có {a} tấm thiệp và {b} tấm ảnh"], ["bNextP", "Quả tiếp theo", "Ảnh tiếp theo"]]) if (o.words[k] === was) o.words[k] = now;
   /* người xem phải được biết trước khi lựa chọn của họ được gửi đi */
