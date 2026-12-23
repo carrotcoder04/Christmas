@@ -46,7 +46,7 @@ const sections = [
     H("Ba chiếc tất"), C("s1a", "Tất trái, màu chính", [.36, .020, .024], .7), C("s1b", "Tất trái, họa tiết", [.74, .67, .55]), C("s2a", "Tất giữa, màu chính", [.70, .63, .51]), C("s2b", "Tất giữa, họa tiết", [.33, .018, .022], .7), C("s3a", "Tất phải, màu chính", [.035, .105, .062], .3), C("s3b", "Tất phải, họa tiết", [.70, .63, .50]) ] },
   { id: "tree", label: "Cây thông", scene: "tree", fields: [
     C("pine", "Màu lá", [.050, .115, .070], .25), N("snow", "Tuyết đọng trên lá", 1, 0, 1.8), N("spin", "Tốc độ xoay", .12, -.6, .6, .02),
-    H("Dây đèn"), B("lights", "Dây đèn"), C("light", "Màu đèn", [1, .80, .48]), N("multi", "Trộn nhiều màu", 0, 0, 1), N("glow", "Độ sáng đèn", 1, 0, 2), N("twinkle", "Nhấp nháy", 1, 0, 4),
+    H("Dây đèn"), B("lights", "Dây đèn"), C("light", "Màu đèn", [1, .80, .48]), N("multi", "Trộn nhiều màu", 0, 0, 1), N("glow", "Độ sáng đèn", 1, 0, 2), N("fill", "Đèn li ti giữa các vòng", 1, 0, 1.6), N("twinkle", "Nhấp nháy", 1, 0, 4),
     H("Ngôi sao"), B("star", "Ngôi sao trên đỉnh"), C("starC", "Màu sao", [.62, .36, .12], .9), N("starS", "Cỡ sao", 1, .5, 2),
     H("Quả châu"), B("baubles", "Quả châu"), N("bsize", "Cỡ quả châu", 1, .4, 1.8), C("b1", "Quả châu 1", [.30, .018, .022], .6), C("b2", "Quả châu 2", [.52, .30, .11], .8), C("b3", "Quả châu 3", [.62, .57, .48]), C("b4", "Quả châu 4", [.22, .012, .02], .6),
     H("Ruy băng"), B("ribbon", "Ruy băng nhung"), C("ribbonC", "Màu nhung", [.36, .012, .020], .7), C("trim", "Màu viền", [.60, .38, .14], .9),
@@ -59,7 +59,7 @@ const sections = [
     H("Cực quang"), N("aurora", "Cường độ", 0, 0, 1.5), C("auroraC", "Màu cực quang", [.10, .75, .42]), C("auroraD", "Màu đỉnh dải", [.42, .16, .70]),
     H("Tuyết rơi"), N("fall", "Lượng tuyết", .5, 0, 1), N("fallSpeed", "Tốc độ rơi", 1, .1, 4), N("fallSize", "Cỡ bông tuyết", 1, .5, 2.5), N("wind", "Gió", 1, -8, 8, .5) ] },
   { id: "land", label: "Rừng, làng và núi", scene: "forest", fields: [
-    C("snow", "Màu tuyết trên đất", [.125, .18, .31], .5), B("forest", "Rừng thông"), C("pine", "Màu lá rừng", [.050, .115, .070], .25), C("lights", "Đèn trên rừng", [1, .80, .50]),
+    C("snow", "Màu tuyết trên đất", [.125, .18, .31], .5), B("forest", "Rừng thông"), C("pine", "Màu lá rừng", [.050, .115, .070], .25), C("lights", "Đèn trên rừng", [1, .80, .50]), N("lit", "Số cây lên đèn", 1, 0, 1),
     B("village", "Ngôi làng"), C("window", "Ánh sáng cửa sổ", [1, .465, .142]), N("smoke", "Khói bếp", 1, 0, 2),
     C("h1", "Nhà gỗ nâu", [.150, .062, .036], .45), C("h2", "Nhà gỗ đỏ", [.190, .040, .032], .45), C("h3", "Nhà gỗ sáng", [.120, .075, .045], .35), C("h4", "Nhà vách kem", [.46, .40, .31], .9),
     B("lanterns", "Đèn lồng dọc lối đi"), B("mountains", "Dãy núi tuyết") ] },
