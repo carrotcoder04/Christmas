@@ -30,7 +30,7 @@ const sections = [
     at("out", T("outside", "Câu cuối", "Mình đợi bạn ở ngoài này.", 90)) ] },
   { id: "ui", label: "Nút và chữ giao diện", scene: "tree", fields: [
     X("ink", "Màu chữ lời dẫn", "#f4ead9"), H("Nút"), E("style", "Kiểu nút", "tag", [["tag", "Thẻ giấy"], ["glass", "Kính mờ"], ["line", "Đơn giản"]]),
-    X("tag1", "Thẻ giấy, nút chính", "#f6e8cb"), X("tag2", "Thẻ giấy, nút phụ", "#cfa878"), X("tagInk", "Thẻ giấy, màu mực", "#2a2036"), X("seal", "Dấu sáp và dây chỉ", "#a3231b"),
+    X("tag1", "Thẻ giấy, nút chính", "#9c2222"), X("tag2", "Thẻ giấy, nút phụ", "#1b4738"), X("tagInk", "Thẻ giấy, màu chữ", "#fcefd4"), X("seal", "Số lượng và dây chỉ", "#e6bb66"),
     X("btn", "Kính mờ và Đơn giản, nền nút", "#1a110c"), N("btnA", "Kính mờ và Đơn giản, độ đậm nền", .72, 0, 1), X("line", "Kính mờ và Đơn giản, viền", "#f4ead9"),
     N("radius", "Bo góc nút", 3, 0, 24, 1, "px"), H("Chữ"), N("size", "Cỡ chữ", 1, .8, 1.3), E("font", "Phông giao diện", "EB Garamond", SERIF), E("hand", "Phông viết tay", "Mynerve", HAND),
     N("shade", "Nền tối sau chữ", .6, 0, 1), E("align", "Vị trí chữ và nút", "center", [["left", "Trái"], ["center", "Giữa"], ["right", "Phải"]]), B("sound", "Nút bật tắt tiếng"),
@@ -113,16 +113,16 @@ const lists = {
 /* bộ màu dựng sẵn: chỉ ghi những gì khác bản gốc */
 const presets = [
   { id: "warm", label: "Đêm ấm", sw: ["#23375c", "#3f6a50", "#ffe6b5", "#9c2a2c"], set: {} },
-  { id: "rose", label: "Hồng phấn", sw: ["#4a3a66", "#d58fa6", "#ffd9e4", "#c9788f"], set: {
+  { id: "rose", label: "Hồng phấn", sw: ["#4a3a66", "#d58fa6", "#ffd9e4", "#c9788f"], set: { ui: { tag1: "#b8456c", tag2: "#6a4a86", tagInk: "#fff3f0", seal: "#ffd7b0" },
     tree: { pine: "#e89ab4", snow: 1.25, light: "#ffd3c4", starC: "#ffc6b0", b1: "#e8698f", b2: "#ffd1a8", b3: "#fff1ee", b4: "#b04a78", ribbonC: "#e07a9c", trim: "#ffe0c0", cane: "#e0567f", berry: "#e0567f", bell: "#ffc79a", g1: "#ffd9d0", g2: "#c98aa8", g3: "#fff0ea", g4: "#e0567f" },
     sky: { top: "#3a2c78", low: "#8a5f9c", fog: "#8d6ea6", moonC: "#ffe2dc" }, land: { snow: "#b79ad0", pine: "#c07f9e", lights: "#ffd0c0", window: "#ffb48a" }, gift: { paper: "#d46a8c", motif: "#fff0ea", ribbon: "#fff0e4", lamp: "#ffb0a0" }, snow: { glow: "#ff8a9c" }, room: { s1a: "#e07a9c", s3a: "#8f6fa8", s2b: "#d46a8c", mug: "#e07a9c" }, globe: { brass: "#ffc9ae" } } },
-  { id: "ice", label: "Băng xanh", sw: ["#12305c", "#7fb0c9", "#d6f0ff", "#4a7fb0"], set: {
+  { id: "ice", label: "Băng xanh", sw: ["#12305c", "#7fb0c9", "#d6f0ff", "#4a7fb0"], set: { ui: { tag1: "#2c6a9e", tag2: "#1c3c66", tagInk: "#f2faff", seal: "#dcebf4" },
     tree: { pine: "#7fc0d8", snow: 1.6, light: "#a8dcff", starC: "#cfe9ff", b1: "#3f7fc0", b2: "#cfe4f0", b3: "#f2fbff", b4: "#23508c", ribbonC: "#3a6fb0", trim: "#dcecf5", cane: "#3f8fd0", berry: "#5aa0e0", bell: "#cfe0ea", g1: "#cfe0ea", g2: "#3f6f9c", g3: "#f0f8ff", g4: "#2f5fa0" },
     sky: { top: "#0c2a5c", low: "#3f7a9c", fog: "#5088a8", moonC: "#e6f6ff", aurora: .9 }, land: { snow: "#8fbfe0", pine: "#5f9cb0", lights: "#b8e4ff" }, gift: { paper: "#2f5f94", motif: "#e6f4ff", ribbon: "#e6f0f5", lamp: "#ffc070" }, snow: { glow: "#6fd0ff" }, room: { s1a: "#3a6fb0", s2b: "#2f5fa0", s3a: "#4f8f9c", mug: "#3f7fc0" }, globe: { brass: "#dfe6ea" }, fx: { warm: -.2 } } },
-  { id: "gold", label: "Trắng và vàng đồng", sw: ["#2c2a3c", "#e9e4d6", "#ffdf9c", "#c79a4b"], set: {
+  { id: "gold", label: "Trắng và vàng đồng", sw: ["#2c2a3c", "#e9e4d6", "#ffdf9c", "#c79a4b"], set: { ui: { tag1: "#f4e8ca", tag2: "#d9b768", tagInk: "#3a2a12", seal: "#9a6d22" },
     tree: { pine: "#f0ead8", snow: 1.3, light: "#ffdc94", glow: 1.15, starC: "#ffd27a", b1: "#e0b060", b2: "#fff6e0", b3: "#f0d8a0", b4: "#b98a3c", ribbonC: "#d8a850", trim: "#fff0cc", cane: "#d0a048", berry: "#e8b860", bell: "#ffcf7a", flake: "#fff8e8", g1: "#fff4dc", g2: "#d8b060", g3: "#f6ead0", g4: "#c79a4b" },
     sky: { top: "#23233f", low: "#5a5670", fog: "#6c6880" }, land: { snow: "#a9a8c0", pine: "#b8b4a4" }, gift: { paper: "#efe4c8", motif: "#c79a4b", ribbon: "#e0b45c", lamp: "#ffca70" }, snow: { glow: "#ffb84a" }, room: { s1a: "#d8b060", s2b: "#c79a4b", s3a: "#e8dcc0", mug: "#e8dcc0" } } },
-  { id: "party", label: "Đèn màu rộn ràng", sw: ["#1a2c4c", "#2f8a4c", "#ff5040", "#40a0ff"], set: {
+  { id: "party", label: "Đèn màu rộn ràng", sw: ["#1a2c4c", "#2f8a4c", "#ff5040", "#40a0ff"], set: { ui: { tag1: "#c22c28", tag2: "#1a6b3d", tagInk: "#fff6da", seal: "#ffc83d" },
     tree: { pine: "#3f9458", light: "#ffd080", multi: 1, twinkle: 2.4, b1: "#ff3a3a", b2: "#ffc23a", b3: "#3a8cff", b4: "#3ac05a", ribbonC: "#ffc23a", trim: "#fff2c0", g1: "#ffc23a", g2: "#3aa0d0", g3: "#f8f4e8", g4: "#ff3a3a" },
     sky: { low: "#2f4f8c" }, land: { lights: "#ffb060" }, audio: { song: "jingle", tempo: 1.15 }, fx: { sat: 1.2 }, fire: { count: 24 } } }
 ];
@@ -137,6 +137,8 @@ const normalize = (raw, opt = {}) => {
   const img = v => typeof v === "string" && (/^\/u\/[a-f0-9]{32}\.(jpg|png|webp)$/.test(v) || (opt.local && /^data:image\//.test(v))) ? v : null;
   for (const s of sections) { o[s.id] = {}; const src = c[s.id] && typeof c[s.id] === "object" ? c[s.id] : {}; for (const f of s.fields) if (f.k) o[s.id][f.k] = one(f, Object.hasOwn(src, f.k) ? src[f.k] : undefined); }
   for (const k in lists) { const L = lists[k], a = Array.isArray(c[k]) ? c[k].slice(0, L.max) : L.def; o[k + "List"] = a.filter(x => x && typeof x === "object").map(x => Object.fromEntries(L.fields.map(f => [f.k, f.t === "image" ? img(x[f.k]) : one(f, x[f.k])]))); if (o[k + "List"].length < L.min) o[k + "List"] = L.def.slice(0, L.min).map(x => ({ ...x })); }
+  /* bộ màu nút đầu tiên (giấy kem, giấy nâu) đã thay bằng đỏ và xanh thông */
+  if (o.ui.tag1 === "#f6e8cb" && o.ui.tag2 === "#cfa878" && o.ui.tagInk === "#2a2036" && o.ui.seal === "#a3231b") for (const f of sections[1].fields) if (/^(tag1|tag2|tagInk|seal)$/.test(f.k)) o.ui[f.k] = f.def;
   o.objects = {}; for (const [k] of objects) { const x = (c.objects || {})[k] || {}; o.objects[k] = { show: x.show !== false, x: num(x.x, 0, -6, 6), z: num(x.z, 0, -4, 8), r: num(x.r, 0, -180, 180), s: num(x.s, 1, .3, 2.5) }; }
   o.extras = (Array.isArray(c.extras) ? c.extras : []).slice(0, 24).filter(x => x && extras.some(e => e[0] === x.t)).map((x, i) => ({ id: /^[a-z0-9]{1,12}$/.test(x.id) ? x.id : "e" + i, t: x.t, w: x.w === "out" ? "out" : "room", x: num(x.x, 0, -9, 9), z: num(x.z, 2.4, -9, 9), r: num(x.r, 0, -180, 180), s: num(x.s, 1, .3, 3), c: isHex(x.c) ? x.c.toLowerCase() : "#ffffff" }));
   return o;
